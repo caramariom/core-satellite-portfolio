@@ -11,11 +11,11 @@ START_DATE ?= 2018-01-01
 END_DATE   ?= 2024-12-31
 
 .DEFAULT_GOAL := help
-.PHONY: help env env-remove kernel lab run test lock
+.PHONY: help env env-remove kernel lab run test test-notebooks data lock
 
 help:  ## List the available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
-		awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-11s %s\n", $$1, $$2}'
+		awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-15s %s\n", $$1, $$2}'
 
 env:  ## Create the coresat-demo env (or update it), install src/coresat, register the Jupyter kernel
 	@if $(CONDA) env list | awk '{print $$1}' | grep -qx '$(ENV_NAME)'; then \
@@ -49,6 +49,12 @@ run:  ## Run every notebook headless with papermill (outputs go to outputs/noteb
 
 test:  ## Run the tests in tests/
 	$(RUN) pytest
+
+test-notebooks:  ## Execute every notebook top to bottom (fails on the first error)
+	$(RUN) pytest --nbmake notebooks/
+
+data:  ## Re-download the sample snapshot (not needed: it is already committed)
+	$(RUN) python scripts/build_sample_data.py
 
 lock:  ## Freeze the exact solve for macOS (Apple silicon) and Linux into conda-lock.yml
 	@command -v conda-lock >/dev/null 2>&1 || { \
