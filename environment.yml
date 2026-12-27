@@ -1,0 +1,32 @@
+# conda environment for the core-satellite-portfolio demo.
+#
+# Build it:   make env          (or: conda env create -f environment.yml)
+# Update it:  conda env update -f environment.yml --prune
+#
+# Top-level pins only; conda-lock.yml (made by `make lock`) freezes the
+# exact solve for macOS (Apple silicon) and Linux.
+name: coresat-demo
+channels:
+  - conda-forge          # one channel only = fewer solver conflicts
+  - nodefaults           # never fall back to Anaconda's default channel
+dependencies:
+  - python=3.11
+  # numeric core
+  - numpy=2.4
+  - pandas=3.0
+  - scipy=1.17
+  - scikit-learn=1.9
+  - statsmodels=0.14
+  - skfolio=0.20.1       # portfolio optimization (on conda-forge, so no pip step needed)
+  # data and charts
+  - pyarrow              # reads data/sample/*.parquet
+  - matplotlib
+  - plotly
+  # notebooks
+  - jupyterlab
+  - ipykernel
+  - papermill            # run notebooks headless with parameters
+  # testing
+  - pytest
+  - nbmake               # pytest plugin that executes notebooks
+  - pip
