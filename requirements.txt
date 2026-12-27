@@ -1,0 +1,30 @@
+# venv / pip alternative to environment.yml (same pins).
+#
+#   python3.11 -m venv .venv
+#   source .venv/bin/activate          # Windows: .venv\Scripts\activate
+#   pip install -r requirements.txt
+#   pip install -e .
+#
+# "~=X.Y.0" means "any X.Y.* release", matching the conda pins.
+
+# numeric core
+numpy~=2.4.0
+pandas~=3.0.0
+scipy~=1.17.0
+scikit-learn~=1.9.0
+statsmodels~=0.14.0
+skfolio==0.20.1
+
+# data and charts
+pyarrow
+matplotlib
+plotly
+
+# notebooks
+jupyterlab
+ipykernel
+papermill
+
+# testing
+pytest
+nbmake
