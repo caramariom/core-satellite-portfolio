@@ -1,0 +1,34 @@
+ticker,name,sector
+AAPL,Apple,Information Technology
+MSFT,Microsoft,Information Technology
+NVDA,NVIDIA,Information Technology
+GOOGL,Alphabet,Communication Services
+DIS,Walt Disney,Communication Services
+VZ,Verizon,Communication Services
+AMZN,Amazon,Consumer Discretionary
+HD,Home Depot,Consumer Discretionary
+NKE,Nike,Consumer Discretionary
+PG,Procter & Gamble,Consumer Staples
+PEP,PepsiCo,Consumer Staples
+WMT,Walmart,Consumer Staples
+JNJ,Johnson & Johnson,Health Care
+UNH,UnitedHealth Group,Health Care
+PFE,Pfizer,Health Care
+JPM,JPMorgan Chase,Financials
+BAC,Bank of America,Financials
+V,Visa,Financials
+CAT,Caterpillar,Industrials
+HON,Honeywell,Industrials
+UNP,Union Pacific,Industrials
+XOM,Exxon Mobil,Energy
+CVX,Chevron,Energy
+COP,ConocoPhillips,Energy
+DUK,Duke Energy,Utilities
+SO,Southern Company,Utilities
+AEP,American Electric Power,Utilities
+PLD,Prologis,Real Estate
+AMT,American Tower,Real Estate
+O,Realty Income,Real Estate
+LIN,Linde,Materials
+APD,Air Products,Materials
+SHW,Sherwin-Williams,Materials
