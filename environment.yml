@@ -8,6 +8,7 @@
 name: coresat-demo
 channels:
   - conda-forge          # one channel only = fewer solver conflicts
+  - nodefaults           # never fall back to Anaconda's default channel
 dependencies:
   - python=3.11
   # numeric core
