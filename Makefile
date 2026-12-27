@@ -11,7 +11,7 @@ START_DATE ?= 2018-01-01
 END_DATE   ?= 2024-12-31
 
 .DEFAULT_GOAL := help
-.PHONY: help env env-remove kernel lab run test test-notebooks data lock
+.PHONY: help env env-remove kernel lab run test test-notebooks lint hooks data lock
 
 help:  ## List the available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -52,6 +52,12 @@ test:  ## Run the tests in tests/
 
 test-notebooks:  ## Execute every notebook top to bottom (fails on the first error)
 	$(RUN) pytest --nbmake notebooks/
+
+lint:  ## Run the pre-commit checks (ruff, nbstripout, file hygiene) on every file
+	$(RUN) pre-commit run --all-files
+
+hooks:  ## Install the pre-commit git hook in this clone, so the checks run on every commit
+	$(RUN) pre-commit install
 
 data:  ## Re-download the sample snapshot (not needed: it is already committed)
 	$(RUN) python scripts/build_sample_data.py

@@ -28,3 +28,7 @@ papermill
 # testing
 pytest
 nbmake
+
+# code quality (same ruff version as .pre-commit-config.yaml)
+pre-commit
+ruff==0.17.8

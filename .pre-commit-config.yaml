@@ -1,0 +1,35 @@
+# Checks that run before each commit (and in CI on every push).
+#
+# One-time setup in your clone:   pre-commit install
+# Run on every file by hand:      pre-commit run --all-files
+# Update hook versions:           pre-commit autoupdate
+#
+# Ruff settings live in pyproject.toml under [tool.ruff].
+repos:
+  # General file hygiene
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1000"]   # data/sample/prices.parquet is ~640 KB
+
+  # Strip outputs and execution counts from notebooks, so diffs show code only
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.9.2
+    hooks:
+      - id: nbstripout
+
+  # Lint and format Python: src/, tests/, scripts/ and the code cells of every notebook.
+  # Ruff reads notebooks directly, so it knows a cell may import mid-notebook and that
+  # a bare expression on a cell's last line is how a notebook displays a table.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: ["--fix"]
+      - id: ruff-format

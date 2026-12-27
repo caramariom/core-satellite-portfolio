@@ -1,0 +1,74 @@
+# Continuous integration: on every push to main and every pull request, GitHub
+# builds the conda env from environment.yml on Linux and macOS, runs the unit
+# tests in tests/, and executes every notebook top to bottom. A separate job runs
+# the same pre-commit checks you can run locally. The README badge shows the
+# result of this workflow on main.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:      # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: pre-commit checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Run pre-commit on every file
+        run: |
+          python -m pip install pre-commit
+          pre-commit run --all-files --show-diff-on-failure --color always
+
+  test:
+    name: tests and notebooks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false      # let both operating systems finish, even if one fails
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    defaults:
+      run:
+        shell: bash -el {0} # login shell, so the conda env is active in every step
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build the coresat-demo env from environment.yml
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          miniforge-version: latest
+          environment-file: environment.yml
+          activate-environment: coresat-demo
+          channel-priority: strict
+          conda-remove-defaults: true
+          auto-activate-base: false
+
+      - name: Install src/coresat and show the solved versions
+        run: |
+          python -m pip install --no-deps -e .
+          conda list | grep -E '^(python|numpy|pandas|scipy|scikit-learn|statsmodels|skfolio|nbmake) '
+
+      - name: Unit tests (tests/)
+        run: pytest -v
+
+      - name: Run every notebook top to bottom (nbmake)
+        run: pytest --nbmake --nbmake-timeout=900 -v notebooks/
