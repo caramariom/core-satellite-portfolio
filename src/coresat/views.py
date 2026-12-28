@@ -18,9 +18,7 @@ import numpy as np
 import pandas as pd
 
 
-def implied_returns(
-    cov: pd.DataFrame, weights: pd.Series, risk_aversion: float = 2.5
-) -> pd.Series:
+def implied_returns(cov: pd.DataFrame, weights: pd.Series, risk_aversion: float = 2.5) -> pd.Series:
     """Reverse-optimized equilibrium returns ``pi = delta * Sigma @ w``."""
     weights = weights.reindex(cov.index).fillna(0.0)
     return pd.Series(risk_aversion * cov.values @ weights.values, index=cov.index, name="prior")

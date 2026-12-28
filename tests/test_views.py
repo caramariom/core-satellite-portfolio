@@ -7,9 +7,7 @@ import pytest
 from coresat.views import black_litterman, implied_returns, momentum_scores, relative_view
 
 ASSETS = pd.Index(["A", "B", "C"])
-COV = pd.DataFrame(
-    [[0.04, 0.01, 0.00], [0.01, 0.09, 0.02], [0.00, 0.02, 0.16]], index=ASSETS, columns=ASSETS
-)
+COV = pd.DataFrame([[0.04, 0.01, 0.00], [0.01, 0.09, 0.02], [0.00, 0.02, 0.16]], index=ASSETS, columns=ASSETS)
 EQUAL = pd.Series(1 / 3, index=ASSETS)
 
 

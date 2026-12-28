@@ -1,0 +1,10 @@
+# Dependabot opens a pull request once a month when a GitHub Action used in
+# .github/workflows/ has a newer version, so CI never runs on stale actions.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "ci"

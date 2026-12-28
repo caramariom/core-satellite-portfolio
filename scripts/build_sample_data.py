@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -30,8 +30,8 @@ BENCHMARK = "SPY"
 
 # 2014 to 2017 is warm-up history for the first covariance estimate;
 # the backtest itself runs 2018 to 2024.
-START = datetime(2014, 1, 1, tzinfo=timezone.utc)
-END = datetime(2025, 1, 1, tzinfo=timezone.utc)
+START = datetime(2014, 1, 1, tzinfo=UTC)
+END = datetime(2025, 1, 1, tzinfo=UTC)
 
 URL = (
     "https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
@@ -65,7 +65,7 @@ def main() -> None:
         time.sleep(0.5)  # be polite to the free endpoint
     prices = pd.concat(columns, axis=1).sort_index()
     prices.index.name = "date"
-    prices = prices.loc[: "2024-12-31"].dropna(how="all").round(4)
+    prices = prices.loc[:"2024-12-31"].dropna(how="all").round(4)
     out = SAMPLE / "prices.parquet"
     prices.to_parquet(out, compression="zstd")
     print(

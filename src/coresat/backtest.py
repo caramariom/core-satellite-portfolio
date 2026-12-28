@@ -71,9 +71,7 @@ def estimate_inputs(history: pd.DataFrame, config: StrategyConfig = StrategyConf
     reference = pd.Series(1.0 / len(cov), index=cov.index)
     prior = implied_returns(cov, reference, config.risk_aversion)
     P, Q = momentum_view(history, n=config.momentum_names, spread=config.momentum_spread)
-    mu, cov_post = black_litterman(
-        cov, prior, P, Q, tau=config.tau, confidence=config.view_confidence
-    )
+    mu, cov_post = black_litterman(cov, prior, P, Q, tau=config.tau, confidence=config.view_confidence)
     return {"cov": cov, "prior": prior, "P": P, "Q": Q, "mu": mu, "cov_post": cov_post}
 
 
@@ -142,9 +140,7 @@ def walk_forward(
     return simulate(to_returns(prices), schedule, end, config.cost_bps)
 
 
-def equal_weight(
-    prices: pd.DataFrame, start: str, end: str, cost_bps: float = 10.0
-) -> BacktestResult:
+def equal_weight(prices: pd.DataFrame, start: str, end: str, cost_bps: float = 10.0) -> BacktestResult:
     """Benchmark: every name at 1/n, rebalanced on the same month-end dates."""
     dates = rebalance_dates(prices.index, start, end)
     n = prices.shape[1]
@@ -194,9 +190,7 @@ EPISODES = {
 }
 
 
-def episode_returns(
-    returns: pd.DataFrame, episodes: dict[str, tuple[str, str]] = EPISODES
-) -> pd.DataFrame:
+def episode_returns(returns: pd.DataFrame, episodes: dict[str, tuple[str, str]] = EPISODES) -> pd.DataFrame:
     """Total return of each column over each historical episode (peak to trough of SPY)."""
     rows = {}
     for label, (start, end) in episodes.items():

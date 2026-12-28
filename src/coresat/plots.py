@@ -56,7 +56,9 @@ def equity_curves(returns: pd.DataFrame, title: str = "Growth of $1") -> plt.Fig
     wealth = (1.0 + returns).cumprod()
     fig, ax = plt.subplots(figsize=(10, 5))
     for name, series in wealth.items():
-        ax.plot(series.index, series.values, label=f"{name} (${series.iloc[-1]:.2f})", color=_color(name), lw=1.8)
+        ax.plot(
+            series.index, series.values, label=f"{name} (${series.iloc[-1]:.2f})", color=_color(name), lw=1.8
+        )
     ax.set_yscale("log")
     low, high = ax.get_ylim()
     ticks = [t for t in (0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10) if low <= t <= high]

@@ -36,9 +36,7 @@ def estimate_covariance(returns: pd.DataFrame, shrink: bool = True) -> pd.DataFr
     return pd.DataFrame(matrix * TRADING_DAYS, index=returns.columns, columns=returns.columns)
 
 
-def check_feasible(
-    sectors: pd.Series | None, n_assets: int, max_weight: float, sector_floor: float
-) -> None:
+def check_feasible(sectors: pd.Series | None, n_assets: int, max_weight: float, sector_floor: float) -> None:
     """Raise a clear error if the constraints cannot all hold at once."""
     if n_assets * max_weight < 1.0 - 1e-12:
         raise ValueError(

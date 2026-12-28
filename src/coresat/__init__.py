@@ -32,7 +32,7 @@ def show_environment(seed: int = 42) -> None:
     keeping: anything added later (bootstraps, simulations) stays repeatable.
     """
     random.seed(seed)
-    np.random.seed(seed)
+    np.random.seed(seed)  # noqa: NPY002 -- seeds the legacy global generator many libraries still use
     print(f"python       {platform.python_version()}")
     for package in _REPORTED:
         try:
